@@ -593,6 +593,20 @@
       var form = this;
       var btn = document.getElementById('submitBtn');
       var errorEl = document.getElementById('formError');
+      var nameEl = document.getElementById('name');
+      var emailEl = document.getElementById('email');
+      nameEl.value = nameEl.value.trim();
+      emailEl.value = emailEl.value.trim();
+      if (!nameEl.value) {
+        errorEl.textContent = 'Please enter your name.';
+        nameEl.focus();
+        return;
+      }
+      if (!emailEl.value || !emailEl.checkValidity()) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        emailEl.focus();
+        return;
+      }
       btn.disabled = true;
       btn.textContent = 'Sending...';
       errorEl.textContent = '';
